@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaloneMarket - Start Your Business in Sierra Leone</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: rotate(20deg);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #FFD700;
+            text-decoration: underline wavy;
+            text-underline-offset: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-seller {
+            background: #FFD700;
+            color: var(--secondary);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-seller:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+
+        .btn-buyer {
+            background: white;
+            color: var(--primary);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-buyer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+
+        .hero-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            background: var(--white);
+            padding: 5px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero-search input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .hero-search button {
+            padding: 15px 40px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hero-search button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* How to Start Section */
+        .start-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .start-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .start-card {
+            background: var(--off-white);
+            border-radius: 15px;
+            padding: 40px;
+            transition: var(--transition);
+        }
+
+        .start-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .start-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .start-card h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .start-card p {
+            color: var(--gray-600);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .start-features {
+            list-style: none;
+        }
+
+        .start-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--gray-700);
+        }
+
+        .start-features i {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            cursor: pointer;
+        }
+
+        /* Featured Products */
+        .featured-section {
+            padding: 60px 0;
+            background: var(--off-white);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-seller {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .seller-avatar-small {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            padding-top: 10px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* Success Stories */
+        .stories-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .story-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--off-white);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .story-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .story-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .story-business {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .story-quote {
+            color: var(--gray-600);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .story-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .story-stats i {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-cta-primary {
+            background: var(--white);
+            color: var(--secondary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-cta-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--white);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-cta-secondary:hover {
+            background: var(--white);
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .stories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .start-grid {
+                grid-template-columns: 1fr;
+            }
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation – ALWAYS VISIBLE (no mobile menu) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <!-- Logo -->
+                <a href="/" class="logo">
+                    <i class="fas fa-store"></i>
+                    <span>Salone<span>Market</span></span>
+                </a>
+                
+                <!-- Navigation links – always visible -->
+                <ul class="nav-menu" style="display: flex; gap: 20px; list-style: none; margin: 0; padding: 0;">
+                    <li><a href="/" class="active">Home</a></li>
+                    <li><a href="/marketplace">Marketplace</a></li>
+                    <li><a href="/services">Services</a></li>
+                    <li><a href="/vendors">Creators</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                
+                <!-- Auth Buttons -->
+                <div class="nav-buttons" id="navButtons" style="display: flex; gap: 10px;">
+                    <a href="/login" class="btn-outline">Login</a>
+                    <a href="/register" class="btn-primary">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Start Your Business in <span>Sierra Leone</span></h1>
+                <p>Join thousands of entrepreneurs selling products and services. Turn your passion into profit with SaloneMarket.</p>
+                
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" class="btn-seller" id="startSellingBtn">
+                        <i class="fas fa-store"></i> Start Selling
+                    </a>
+                    <a href="/marketplace" class="btn-buyer">
+                        <i class="fas fa-shopping-bag"></i> Start Buying
+                    </a>
+                </div>
+                
+                <form class="hero-search" id="searchForm" action="/marketplace">
+                    <input type="text" name="search" placeholder="Search for products, services, or creators...">
+                    <button type="submit"><i class="fas fa-search"></i> Search</button>
+                </form>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>5,000+</h3>
+                        <p>Active Sellers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>25,000+</h3>
+                        <p>Products</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Le 500M+</h3>
+                        <p>Sales Volume</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Start Section -->
+    <section class="start-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Start Your Business Journey</h2>
+                <p>Choose your path to success</p>
+            </div>
+            
+            <div class="start-grid">
+                <!-- Seller Card -->
+                <div class="start-card">
+                    <div class="start-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Become a Seller</h3>
+                    <p>Turn your products or skills into income. Reach thousands of customers across Sierra Leone.</p>
+                    <ul class="start-features">
+                        <li><i class="fas fa-check-circle"></i> List unlimited products for free</li>
+                        <li><i class="fas fa-check-circle"></i> Reach 25,000+ potential buyers</li>
+                        <li><i class="fas fa-check-circle"></i> Seller dashboard with analytics</li>
+                        <li><i class="fas fa-check-circle"></i> Secure payment processing</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 seller support</li>
+                    </ul>
+                    <a href="javascript:void(0)" class="btn-primary seller-start-btn" style="margin-top: 20px; display: inline-block;">Start Selling Today</a>
+                </div>
+                
+                <!-- Buyer Card -->
+                <div class="start-card">
+                    <div class="start-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3>Shop as a Buyer</h3>
+                    <p>Discover amazing products and services from local sellers. Safe and secure shopping experience.</p>
+                    <ul class="start-features">
+                        <li><i class="fas fa-check-circle"></i> Browse thousands of products</li>
+                        <li><i class="fas fa-check-circle"></i> Compare prices from multiple sellers</li>
+                        <li><i class="fas fa-check-circle"></i> Secure messaging with sellers</li>
+                        <li><i class="fas fa-check-circle"></i> Buyer protection guaranteed</li>
+                        <li><i class="fas fa-check-circle"></i> Easy checkout process</li>
+                    </ul>
+                    <a href="/marketplace" class="btn-primary" style="margin-top: 20px; display: inline-block;">Start Shopping Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🔥 Featured Products</h2>
+                <a href="/marketplace" class="btn-outline">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-grid" id="featuredProducts">
+                <div class="loading">Loading products...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="stories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>✨ Success Stories</h2>
+                <p>Real sellers, real success</p>
+            </div>
+            
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-avatar">M</div>
+                    <h3 class="story-name">Mariama Kamara</h3>
+                    <p class="story-business">Fashion Designer</p>
+                    <p class="story-quote">"I started selling my handmade clothes on SaloneMarket and now I have customers across the country. My business has grown 300%!"</p>
+                    <div class="story-stats">
+                        <span><i class="fas fa-star"></i> 4.9</span>
+                        <span><i class="fas fa-box"></i> 500+ sold</span>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-avatar">A</div>
+                    <h3 class="story-name">Amadu Sesay</h3>
+                    <p class="story-business">Electronics Seller</p>
+                    <p class="story-quote">"From selling a few phones to running a full electronics store. SaloneMarket helped me reach customers I never could before."</p>
+                    <div class="story-stats">
+                        <span><i class="fas fa-star"></i> 4.8</span>
+                        <span><i class="fas fa-box"></i> 1,200+ sold</span>
+                    </div>
+                </div>
+                
+                <div class="story-card">
+                    <div class="story-avatar">F</div>
+                    <h3 class="story-name">Fatmata Bangura</h3>
+                    <p class="story-business">Catering Services</p>
+                    <p class="story-quote">"I offer catering services and now I'm booked weeks in advance. The platform made it easy for customers to find me."</p>
+                    <div class="story-stats">
+                        <span><i class="fas fa-star"></i> 5.0</span>
+                        <span><i class="fas fa-box"></i> 300+ events</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Your Journey?</h2>
+            <p>Join thousands of successful sellers on SaloneMarket</p>
+            <div class="cta-buttons">
+                <a href="javascript:void(0)" class="btn-cta-primary" id="ctaStartBtn">
+                    <i class="fas fa-store"></i> Become a Seller
+                </a>
+                <a href="/register" class="btn-cta-secondary">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>For Sellers</h4>
+                    <ul>
+                        <li><a href="javascript:void(0)" id="footerSellerLink">Seller Dashboard</a></li>
+                        <li><a href="javascript:void(0)" id="footerPostLink">List a Product</a></li>
+                        <li><a href="/seller-guide">Selling Guide</a></li>
+                        <li><a href="/seller-success">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Buyers</h4>
+                    <ul>
+                        <li><a href="/marketplace">Browse Products</a></li>
+                        <li><a href="/services">Browse Services</a></li>
+                        <li><a href="/buyer-guide">Buying Guide</a></li>
+                        <li><a href="/faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SaloneMarket. Empowering Sierra Leonean Entrepreneurs. Start Your Business Today!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check authentication and update UI dynamically
+        function updateUI() {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            const navButtons = document.getElementById('navButtons');
+            
+            // Get all buttons that should change based on login status
+            const startSellingBtn = document.getElementById('startSellingBtn');
+            const ctaStartBtn = document.getElementById('ctaStartBtn');
+            const sellerStartBtns = document.querySelectorAll('.seller-start-btn');
+            const footerSellerLink = document.getElementById('footerSellerLink');
+            const footerPostLink = document.getElementById('footerPostLink');
+            
+            if (token && user) {
+                const userData = JSON.parse(user);
+                
+                // Update navigation for logged-in users
+                navButtons.innerHTML = `
+                    <a href="/seller-dashboard" class="btn-outline"><i class="fas fa-store"></i> Seller Hub</a>
+                    <a href="/post-product" class="btn-outline"><i class="fas fa-plus-circle"></i> Sell</a>
+                    <a href="/chat" class="btn-outline"><i class="fas fa-comment"></i> Messages</a>
+                    <a href="/profile" class="btn-primary"><i class="fas fa-user"></i> Profile</a>
+                    <button class="btn-primary" id="logoutBtn" style="background: #ef4444;">Logout</button>
+                `;
+                
+                // Update "Start Selling" buttons to go directly to seller dashboard
+                if (startSellingBtn) {
+                    startSellingBtn.href = '/seller-dashboard';
+                    startSellingBtn.innerHTML = '<i class="fas fa-store"></i> Seller Dashboard';
+                }
+                
+                if (ctaStartBtn) {
+                    ctaStartBtn.href = '/seller-dashboard';
+                    ctaStartBtn.innerHTML = '<i class="fas fa-store"></i> Go to Seller Hub';
+                }
+                
+                sellerStartBtns.forEach(btn => {
+                    btn.href = '/seller-dashboard';
+                    btn.textContent = 'Go to Seller Dashboard';
+                });
+                
+                // Update footer links for logged-in users
+                if (footerSellerLink) {
+                    footerSellerLink.href = '/seller-dashboard';
+                    footerSellerLink.onclick = null;
+                }
+                if (footerPostLink) {
+                    footerPostLink.href = '/post-product';
+                    footerPostLink.onclick = null;
+                }
+                
+                // Add logout functionality
+                document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = '/';
+                });
+                
+            } else {
+                // Update navigation for guests
+                navButtons.innerHTML = `
+                    <a href="/login" class="btn-outline">Login</a>
+                    <a href="/register" class="btn-primary">Register</a>
+                `;
+                
+                // Set up smart "Start Selling" buttons
+                if (startSellingBtn) {
+                    startSellingBtn.href = 'javascript:void(0)';
+                    startSellingBtn.onclick = function(e) {
+                        e.preventDefault();
+                        handleAuthRedirect('seller');
+                    };
+                    startSellingBtn.innerHTML = '<i class="fas fa-store"></i> Start Selling';
+                }
+                
+                if (ctaStartBtn) {
+                    ctaStartBtn.href = 'javascript:void(0)';
+                    ctaStartBtn.onclick = function(e) {
+                        e.preventDefault();
+                        handleAuthRedirect('seller');
+                    };
+                    ctaStartBtn.innerHTML = '<i class="fas fa-store"></i> Become a Seller';
+                }
+                
+                sellerStartBtns.forEach(btn => {
+                    btn.href = 'javascript:void(0)';
+                    btn.onclick = function(e) {
+                        e.preventDefault();
+                        handleAuthRedirect('seller');
+                    };
+                    btn.textContent = 'Start Selling Today';
+                });
+                
+                // Set up footer links for guests
+                if (footerSellerLink) {
+                    footerSellerLink.href = 'javascript:void(0)';
+                    footerSellerLink.onclick = function(e) {
+                        e.preventDefault();
+                        handleAuthRedirect('seller');
+                    };
+                }
+                
+                if (footerPostLink) {
+                    footerPostLink.href = 'javascript:void(0)';
+                    footerPostLink.onclick = function(e) {
+                        e.preventDefault();
+                        handleAuthRedirect('seller');
+                    };
+                }
+            }
+        }
+
+        // Smart authentication redirect function
+        function handleAuthRedirect(intent = 'seller') {
+            const token = localStorage.getItem('token');
+            
+            if (token) {
+                // Already logged in - go directly to destination
+                if (intent === 'seller') {
+                    window.location.href = '/seller-dashboard';
+                } else {
+                    window.location.href = '/marketplace';
+                }
+            } else {
+                // Not logged in - store intent and go to login/register
+                sessionStorage.setItem('redirectIntent', intent);
+                sessionStorage.setItem('redirectAfterLogin', intent === 'seller' ? '/seller-dashboard' : '/marketplace');
+                
+                // Ask user if they want to register or login
+                const wantsToRegister = confirm('Do you want to create a new account? Click OK to register or Cancel to login.');
+                
+                if (wantsToRegister) {
+                    window.location.href = '/register?type=' + intent;
+                } else {
+                    window.location.href = '/login';
+                }
+            }
+        }
+
+        // Check for redirect after login
+        function checkRedirectAfterLogin() {
+            const token = localStorage.getItem('token');
+            const redirectUrl = sessionStorage.getItem('redirectAfterLogin');
+            
+            if (token && redirectUrl) {
+                sessionStorage.removeItem('redirectAfterLogin');
+                sessionStorage.removeItem('redirectIntent');
+                window.location.href = redirectUrl;
+            }
+        }
+
+        // Load featured products
+        async function loadFeaturedProducts() {
+            const grid = document.getElementById('featuredProducts');
+            
+            try {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                
+                // Get first 8 products
+                const featured = products.slice(0, 8);
+                
+                if (featured.length === 0) {
+                    grid.innerHTML = '<div class="loading">No products yet. Be the first to sell!</div>';
+                    return;
+                }
+                
+                grid.innerHTML = featured.map(product => `
+                    <div class="product-card" onclick="window.location.href='/product?id=${product.id}'">
+                        <div class="product-image">
+                            <img src="${product.image_url || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'}" alt="${product.title}">
+                            <span class="product-tag">${product.category || 'General'}</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-seller">
+                                <div class="seller-avatar-small">${(product.seller_name || 'S').charAt(0)}</div>
+                                <span>${product.seller_name || 'Seller'}</span>
+                            </div>
+                            <h3 class="product-title">${product.title}</h3>
+                            <div class="product-price">Le ${product.price?.toLocaleString()}</div>
+                            <div class="product-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> ${product.location || 'Sierra Leone'}</span>
+                                <span><i class="fas fa-star" style="color: #ffc107;"></i> 4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading products:', error);
+                grid.innerHTML = '<div class="loading">Error loading products</div>';
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUI();
+            loadFeaturedProducts();
+            checkRedirectAfterLogin();
+        });
+    </script>
+</body>
+</html>

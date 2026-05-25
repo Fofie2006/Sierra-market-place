@@ -1,0 +1,95 @@
+cd C:\Users\DELL i7\Desktop\sierra-leone-marketplace-backend\public
+echo ^<!DOCTYPE html^> > payment-status.html
+echo ^<html lang="en"^> >> payment-status.html
+echo ^<head^> >> payment-status.html
+echo     ^<meta charset="UTF-8"^> >> payment-status.html
+echo     ^<meta name="viewport" content="width=device-width, initial-scale=1.0"^> >> payment-status.html
+echo     ^<title>Payment Status - SaloneMarket</title> >> payment-status.html
+echo     ^<style^> >> payment-status.html
+echo         * { margin: 0; padding: 0; box-sizing: border-box; } >> payment-status.html
+echo         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; } >> payment-status.html
+echo         .card { background: white; border-radius: 24px; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1); max-width: 500px; width: 100%; padding: 40px 30px; text-align: center; } >> payment-status.html
+echo         .icon { width: 80px; height: 80px; margin: 0 auto 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; } >> payment-status.html
+echo         .success .icon { background: #e3f7ec; color: #1e7b48; } >> payment-status.html
+echo         .error .icon { background: #ffe6e5; color: #c0392b; } >> payment-status.html
+echo         .pending .icon { background: #fff3e0; color: #e67e22; } >> payment-status.html
+echo         h2 { font-size: 28px; margin-bottom: 12px; color: #1e2a3a; } >> payment-status.html
+echo         .message { color: #4a5568; margin-bottom: 24px; font-size: 16px; line-height: 1.5; } >> payment-status.html
+echo         .order-details { background: #f8fafc; border-radius: 16px; padding: 16px; margin: 24px 0; text-align: left; font-size: 14px; } >> payment-status.html
+echo         .order-details p { margin: 8px 0; color: #2d3748; } >> payment-status.html
+echo         .order-details strong { color: #0f172a; } >> payment-status.html
+echo         .btn { display: inline-block; background: #1CA77A; color: white; text-decoration: none; padding: 12px 28px; border-radius: 40px; font-weight: 600; transition: background 0.2s; border: none; cursor: pointer; font-size: 16px; } >> payment-status.html
+echo         .btn:hover { background: #168b63; } >> payment-status.html
+echo         .btn-secondary { background: #e2e8f0; color: #1e2a3a; margin-left: 12px; } >> payment-status.html
+echo         .btn-secondary:hover { background: #cbd5e1; } >> payment-status.html
+echo         .footer-note { margin-top: 24px; font-size: 12px; color: #718096; } >> payment-status.html
+echo         @media (max-width: 480px) { .btn { display: block; width: 100%; margin: 8px 0; } .btn-secondary { margin-left: 0; } } >> payment-status.html
+echo     ^</style> >> payment-status.html
+echo ^</head> >> payment-status.html
+echo ^<body> >> payment-status.html
+echo     ^<div class="card" id="paymentStatusCard"^> >> payment-status.html
+echo         ^<div class="icon" id="statusIcon"^>^</div> >> payment-status.html
+echo         ^<h2 id="statusTitle"^>Processing Payment^</h2> >> payment-status.html
+echo         ^<div class="message" id="statusMessage"^>Please wait while we verify your transaction...^</div> >> payment-status.html
+echo         ^<div class="order-details" id="orderDetails"^>^</div> >> payment-status.html
+echo         ^<div id="actionButtons"^>^</div> >> payment-status.html
+echo         ^<div class="footer-note" id="footerNote"^>^</div> >> payment-status.html
+echo     ^</div> >> payment-status.html
+echo     ^<script^> >> payment-status.html
+echo         const urlParams = new URLSearchParams(window.location.search); >> payment-status.html
+echo         const status = urlParams.get('status'); >> payment-status.html
+echo         const orderId = urlParams.get('orderId') || 'N/A'; >> payment-status.html
+echo         const amount = urlParams.get('amount') || '0'; >> payment-status.html
+echo         let title, message, iconClass, iconSymbol, showOrder = true, actionLink = '/marketplace'; >> payment-status.html
+echo         let footerText = 'If you have any questions, contact support@salonemarket.sl'; >> payment-status.html
+echo         switch(status) { >> payment-status.html
+echo             case 'success': >> payment-status.html
+echo                 title = 'Payment Successful! 🎉'; >> payment-status.html
+echo                 message = 'Your transaction has been completed successfully. You will receive a confirmation email shortly.'; >> payment-status.html
+echo                 iconClass = 'success'; >> payment-status.html
+echo                 iconSymbol = '✓'; >> payment-status.html
+echo                 footerText = 'Thank you for shopping with SaloneMarket.'; >> payment-status.html
+echo                 break; >> payment-status.html
+echo             case 'cancel': >> payment-status.html
+echo                 title = 'Payment Cancelled'; >> payment-status.html
+echo                 message = 'You have cancelled the payment. No charges were made. You can try again whenever you\'re ready.'; >> payment-status.html
+echo                 iconClass = 'error'; >> payment-status.html
+echo                 iconSymbol = '✗'; >> payment-status.html
+echo                 actionLink = '/checkout.html?orderId=' + orderId + '&amount=' + amount; >> payment-status.html
+echo                 break; >> payment-status.html
+echo             case 'error': >> payment-status.html
+echo                 title = 'Payment Failed'; >> payment-status.html
+echo                 message = 'Something went wrong during the payment process. Please try again or use another payment method.'; >> payment-status.html
+echo                 iconClass = 'error'; >> payment-status.html
+echo                 iconSymbol = '⚠'; >> payment-status.html
+echo                 actionLink = '/checkout.html?orderId=' + orderId + '&amount=' + amount; >> payment-status.html
+echo                 break; >> payment-status.html
+echo             default: >> payment-status.html
+echo                 title = 'Processing Payment'; >> payment-status.html
+echo                 message = 'We are confirming your payment with the provider. This may take a few seconds...'; >> payment-status.html
+echo                 iconClass = 'pending'; >> payment-status.html
+echo                 iconSymbol = '⟳'; >> payment-status.html
+echo                 showOrder = false; >> payment-status.html
+echo                 setTimeout(() => { window.location.reload(); }, 5000); >> payment-status.html
+echo                 break; >> payment-status.html
+echo         } >> payment-status.html
+echo         document.getElementById('statusIcon').className = 'icon ' + iconClass; >> payment-status.html
+echo         document.getElementById('statusIcon').innerHTML = '<span style=\"font-size:48px;\">' + iconSymbol + '</span>'; >> payment-status.html
+echo         document.getElementById('statusTitle').innerText = title; >> payment-status.html
+echo         document.getElementById('statusMessage').innerHTML = message; >> payment-status.html
+echo         if (showOrder && orderId !== 'N/A') { >> payment-status.html
+echo             const formattedAmount = (parseInt(amount) / 100).toFixed(2); >> payment-status.html
+echo             document.getElementById('orderDetails').innerHTML = '<p><strong>Order Reference:</strong> ' + orderId + '</p><p><strong>Amount:</strong> SLE ' + formattedAmount + '</p><p><strong>Date:</strong> ' + new Date().toLocaleString() + '</p>'; >> payment-status.html
+echo         } else { document.getElementById('orderDetails').style.display = 'none'; } >> payment-status.html
+echo         const actionDiv = document.getElementById('actionButtons'); >> payment-status.html
+echo         if (status === 'success') { >> payment-status.html
+echo             actionDiv.innerHTML = '<a href=\"/marketplace\" class=\"btn\">Continue Shopping</a><a href=\"/profile\" class=\"btn btn-secondary\">View My Orders</a>'; >> payment-status.html
+echo         } else if (status === 'cancel' || status === 'error') { >> payment-status.html
+echo             actionDiv.innerHTML = '<a href=\"' + actionLink + '\" class=\"btn\">Try Again</a><a href=\"/marketplace\" class=\"btn btn-secondary\">Back to Marketplace</a>'; >> payment-status.html
+echo         } else { >> payment-status.html
+echo             actionDiv.innerHTML = '<div style=\"margin-top:10px;\"><i class=\"spinner\"></i> Verifying...</div>'; >> payment-status.html
+echo         } >> payment-status.html
+echo         document.getElementById('footerNote').innerText = footerText; >> payment-status.html
+echo     ^</script> >> payment-status.html
+echo ^</body> >> payment-status.html
+echo ^</html> >> payment-status.html

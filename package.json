@@ -1,0 +1,69 @@
+{
+  "name": "sierra-leone-marketplace-backend",
+  "version": "1.0.0",
+  "description": "Complete REST API for Sierra Leone Marketplace Platform with Products, Services, and Chat features",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "swagger": "node swagger.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:setup": "node scripts/setupDatabase.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "keywords": [
+    "sierra-leone",
+    "marketplace",
+    "ecommerce",
+    "api",
+    "nodejs",
+    "express",
+    "sql-server",
+    "jwt",
+    "swagger"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://github.com/yourusername"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/sierra-leone-marketplace-backend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/sierra-leone-marketplace-backend/issues"
+  },
+  "homepage": "https://github.com/yourusername/sierra-leone-marketplace-backend#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.14.0",
+    "bcrypt": "^5.1.1",
+    "body-parser": "^1.20.2",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.10.0",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "mssql": "^10.0.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.49.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.28.1",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1",
+    "supertest": "^6.3.3"
+  }
+}

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SaloneMarket</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f8;
+            color: #2d2d2d;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Navigation (same as homepage) */
+        .navbar {
+            background: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1CA77A 0%, #0A2F5A 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transform: rotate(-5deg);
+            transition: transform 0.3s;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(0deg);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1CA77A 0%, #0A2F5A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d2d2d;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #1CA77A 0%, #0A2F5A 100%);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .login-btn, .register-btn {
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .login-btn {
+            color: #2d2d2d;
+        }
+
+        .login-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #1CA77A 0%, #0A2F5A 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(28,167,122,0.3);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(28,167,122,0.4);
+        }
+
+        /* Product details styles */
+        .product-details-section {
+            padding: 50px 0;
+        }
+
+        .product-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .product-image {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        .product-category {
+            color: #1CA77A;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #0A2F5A;
+            margin-bottom: 15px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            color: #ffc107;
+        }
+
+        .stars span {
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .reviews-count {
+            color: #666;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .product-price {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1CA77A;
+            margin-bottom: 20px;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .product-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1CA77A;
+        }
+
+        .meta-text h4 {
+            font-size: 14px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .meta-text p {
+            font-weight: 600;
+            color: #0A2F5A;
+        }
+
+        .seller-info {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .seller-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1CA77A 0%, #0A2F5A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .seller-details h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .seller-rating {
+            color: #ffc107;
+            margin-top: 5px;
+        }
+
+        /* Buy Now button */
+        .btn-buy-now {
+            width: 100%;
+            background: linear-gradient(135deg, #1CA77A 0%, #0A2F5A 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-buy-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(28,167,122,0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0A2F5A;
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-about p {
+            color: rgba(255,255,255,0.7);
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: #1CA77A;
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #1CA77A;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #1CA77A;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .product-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">
+                    <i class="fas fa-store"></i>
+                </span>
+                <span class="logo-text">SaloneMarket</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/marketplace">Marketplace</a>
+                <a href="/services">Services</a>
+                <a href="/vendors">Vendors</a>
+                <a href="/contact">Contact</a>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="register-btn">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Details Section -->
+    <section class="product-details-section">
+        <div class="container">
+            <div class="product-details-grid">
+                <div class="product-image">
+                    <img src="PLACEHOLDER_IMAGE_URL" alt="Product Image">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">PLACEHOLDER_CATEGORY</div>
+                    <h1 class="product-title">PLACEHOLDER_TITLE</h1>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.8</span>
+                        </div>
+                        <span class="reviews-count">124 reviews</span>
+                    </div>
+                    <div class="product-price">Le 8,500</div>
+                    <p class="product-description">PLACEHOLDER_DESCRIPTION</p>
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <div class="meta-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="meta-text">
+                                <h4>Location</h4>
+                                <p>Freetown</p>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="meta-text">
+                                <h4>Listed</h4>
+                                <p>March 2025</p>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-icon">
+                                <i class="fas fa-tag"></i>
+                            </div>
+                            <div class="meta-text">
+                                <h4>Condition</h4>
+                                <p>Like New</p>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="meta-text">
+                                <h4>Warranty</h4>
+                                <p>6 Months</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="seller-info">
+                        <div class="seller-avatar">S</div>
+                        <div class="seller-details">
+                            <h3>Seller Name</h3>
+                            <p>Member since 2024</p>
+                            <div class="seller-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span style="color: #666; margin-left: 5px;">4.9 (203 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Buy Now Button -->
+                    <button id="buyNowBtn" class="btn-buy-now">
+                        <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i>
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="/" class="logo">
+                        <span class="logo-icon">
+                            <i class="fas fa-store"></i>
+                        </span>
+                        <span class="logo-text" style="color: white;">SaloneMarket</span>
+                    </a>
+                    <p>Sierra Leone's premier marketplace connecting buyers and sellers across the nation. Trusted by thousands since 2024.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SaloneMarket. All rights reserved. Sierra Leone's Premier Marketplace.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- BUY NOW BUTTON LOGIC ---
+        // Extract product title and price from the page
+        const productTitleElem = document.querySelector('.product-title');
+        const productPriceElem = document.querySelector('.product-price');
+        
+        let productTitle = productTitleElem ? productTitleElem.innerText.trim() : 'Product';
+        let productPriceText = productPriceElem ? productPriceElem.innerText.trim() : 'Le 0';
+        
+        // Convert price from "Le 8,500" to number of cents (e.g., 8500)
+        let priceNumber = 0;
+        const priceMatch = productPriceText.match(/Le\s*([\d,]+(?:\.\d+)?)/);
+        if (priceMatch) {
+            let numericPrice = parseFloat(priceMatch[1].replace(/,/g, ''));
+            if (!isNaN(numericPrice)) {
+                priceNumber = numericPrice * 100; // convert to cents
+            }
+        }
+        
+        // Get product ID from URL (optional, but useful for backend)
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || 'unknown';
+        
+        document.getElementById('buyNowBtn').addEventListener('click', function() {
+            const params = new URLSearchParams({
+                productId: productId,
+                productName: encodeURIComponent(productTitle),
+                amount: priceNumber,
+                quantity: 1
+            });
+            window.location.href = '/checkout.html?' + params.toString();
+        });
+    </script>
+</body>
+</html>

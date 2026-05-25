@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SaloneMarket</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="/" class="logo">
+                    <i class="fas fa-store"></i>
+                    <span>Salone<span>Market</span></span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/marketplace">Marketplace</a></li>
+                    <li><a href="/services" class="active">Services</a></li>
+                    <li><a href="/vendors">Vendors</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="navButtons">
+                    <a href="/login" class="btn-outline">Login</a>
+                    <a href="/register" class="btn-primary">Register</a>
+                </div>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Professional Services</h1>
+            <p>Find trusted service providers in your area</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-wrapper">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search services...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="category-filters" id="categoryFilters">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="Plumbing">Plumbing</button>
+                    <button class="category-btn" data-category="Electrical">Electrical</button>
+                    <button class="category-btn" data-category="Mechanic">Mechanic</button>
+                    <button class="category-btn" data-category="Tutoring">Tutoring</button>
+                    <button class="category-btn" data-category="Cleaning">Cleaning</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="results-count" id="resultsCount">Loading services...</div>
+            
+            <div class="products-grid" id="servicesGrid">
+                <div class="loading">Loading services...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SaloneMarket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check authentication and update nav
+        function updateNavigation() {
+            const token = localStorage.getItem('token');
+            const navButtons = document.getElementById('navButtons');
+            
+            if (token) {
+                navButtons.innerHTML = `
+                    <a href="/post" class="btn-outline"><i class="fas fa-plus-circle"></i> Sell</a>
+                    <a href="/chat" class="btn-outline"><i class="fas fa-comment"></i> Chat</a>
+                    <button class="btn-primary" id="logoutBtn">Logout</button>
+                `;
+                
+                document.getElementById('logoutBtn')?.addEventListener('click', function() {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = '/';
+                });
+            }
+        }
+
+        // Load services
+        async function loadServices(category = 'all', search = '') {
+            const grid = document.getElementById('servicesGrid');
+            const countEl = document.getElementById('resultsCount');
+            
+            try {
+                const response = await fetch('/api/services');
+                let services = await response.json();
+                
+                // Filter by category
+                if (category !== 'all') {
+                    services = services.filter(s => s.category === category);
+                }
+                
+                // Filter by search
+                if (search) {
+                    services = services.filter(s => 
+                        s.title.toLowerCase().includes(search.toLowerCase()) ||
+                        s.description?.toLowerCase().includes(search.toLowerCase())
+                    );
+                }
+                
+                countEl.textContent = `${services.length} services found`;
+                
+                if (services.length === 0) {
+                    grid.innerHTML = '<div class="loading">No services found</div>';
+                    return;
+                }
+                
+                grid.innerHTML = services.map(service => `
+                    <div class="product-card">
+                        <div class="product-info">
+                            <h3 class="product-title">${service.title}</h3>
+                            <p style="color: var(--gray-600); margin-bottom: 10px;">${service.description}</p>
+                            <div class="product-price">Le ${service.price?.toLocaleString()}</div>
+                            <div class="product-meta" style="margin-bottom: 15px;">
+                                <span><i class="fas fa-user"></i> ${service.provider_name || 'Provider'}</span>
+                                <span><i class="fas fa-star" style="color: #ffc107;"></i> 4.8</span>
+                            </div>
+                            <button class="btn-primary" style="width: 100%;" onclick="contactProvider(${service.id})">Contact Provider</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading services:', error);
+                grid.innerHTML = '<div class="loading">Error loading services</div>';
+            }
+        }
+
+        function contactProvider(serviceId) {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = '/login';
+            } else {
+                window.location.href = `/service?id=${serviceId}`;
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+            loadServices();
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    loadServices(this.dataset.category, document.getElementById('searchInput').value);
+                });
+            });
+            
+            document.getElementById('searchBtn').addEventListener('click', function() {
+                const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+                loadServices(activeCategory, document.getElementById('searchInput').value);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SaloneMarket</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .checkout-card { background: white; border-radius: 24px; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1); max-width: 500px; width: 100%; padding: 30px; }
+        h2 { margin-bottom: 20px; color: #1e2a3a; }
+        .product-summary { background: #f8fafc; border-radius: 16px; padding: 16px; margin-bottom: 24px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #2d3748; }
+        input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; margin-bottom: 20px; }
+        button { background: #1CA77A; color: white; border: none; padding: 14px; border-radius: 40px; font-weight: 600; font-size: 16px; width: 100%; cursor: pointer; transition: background 0.2s; }
+        button:hover { background: #168b63; }
+        .error { color: #c0392b; margin-top: 10px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="checkout-card">
+        <h2>Complete Your Order</h2>
+        <div class="product-summary" id="productSummary"></div>
+        <label for="email">Email address (for order confirmation)</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+        <button id="payNowBtn">Pay Now</button>
+        <div id="errorMsg" class="error"></div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('productId');
+        const productName = urlParams.get('productName');
+        const amount = urlParams.get('amount');      // in cents
+        const quantity = urlParams.get('quantity') || 1;
+
+        const priceInLe = (parseInt(amount) / 100).toFixed(2);
+        document.getElementById('productSummary').innerHTML = `
+            <p><strong>Product:</strong> ${decodeURIComponent(productName)}</p>
+            <p><strong>Quantity:</strong> ${quantity}</p>
+            <p><strong>Total:</strong> SLE ${priceInLe}</p>
+        `;
+
+        const payBtn = document.getElementById('payNowBtn');
+        const emailInput = document.getElementById('email');
+        const errorDiv = document.getElementById('errorMsg');
+
+        payBtn.addEventListener('click', async () => {
+            const customerEmail = emailInput.value.trim();
+            if (!customerEmail || !customerEmail.includes('@')) {
+                errorDiv.innerText = 'Please enter a valid email address.';
+                return;
+            }
+            errorDiv.innerText = '';
+            payBtn.disabled = true;
+            payBtn.innerText = 'Processing...';
+
+            try {
+                const response = await fetch('/api/create-checkout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        amount: parseInt(amount),
+                        currency: 'SLE',
+                        orderId: `ORDER_${Date.now()}_${productId}`,
+                        items: [{ name: decodeURIComponent(productName), quantity: parseInt(quantity), unitPrice: parseInt(amount) }],
+                        customerEmail: customerEmail
+                    })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    window.location.href = data.checkoutUrl;
+                } else {
+                    throw new Error('Initiation failed');
+                }
+            } catch (err) {
+                errorDiv.innerText = 'Payment initiation failed. Please try again.';
+                payBtn.disabled = false;
+                payBtn.innerText = 'Pay Now';
+            }
+        });
+    </script>
+</body>
+</html>
